@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Login</title>
+  <link rel="stylesheet" href="login.css">
+  <!-- SDK do Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-header">
+      <h1 class="login-title">Cond<span>Market</span></h1>
+      <p class="login-subtitle">Selecione seu condomínio e digite o PIN de acesso</p>
+    </div>
+
+    <div class="login-card">
+      <form id="loginForm" onsubmit="realizarLogin(event)">
+        
+        <!-- Combobox de Seleção de Condomínio -->
+        <div class="input-group">
+          <label for="selectCondominio">CONDOMÍNIO</label>
+          <div class="select-wrapper">
+            <select id="selectCondominio" required>
+              <option value="" disabled selected>Carregando condomínios...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Campo do PIN de Acesso -->
+        <div class="input-group">
+          <label for="pinInput">PIN DE ACESSO</label>
+          <div class="password-wrapper">
+            <input 
+              type="password" 
+              id="pinInput" 
+              placeholder="••••••••" 
+              required
+            >
+            <button type="button" class="toggle-password" onclick="alternarVisibilidadeSenha()">
+              <svg id="eyeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mensagem de Erro -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <!-- Botão Entrar -->
+        <button type="submit" id="btnLogin" class="btn-submit">ENTRAR</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
