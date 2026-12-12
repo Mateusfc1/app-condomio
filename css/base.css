@@ -1,0 +1,55 @@
+/* =====================================================================
+   base.css — tokens, reset e tipografia
+   ===================================================================== */
+:root {
+  --primary: #ff5a36;
+  --primary-dark: #e84520;
+  --primary-soft: #fff1ed;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1ebe5a;
+  --bg: #f6f6f8;
+  --card: #ffffff;
+  --text: #1c1c28;
+  --text-soft: #3f3f4e;
+  --muted: #6b7280;
+  --border: #ececf1;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --ok: #15803d;
+  --ok-soft: #ecfdf3;
+  --warn: #a16207;
+  --warn-soft: #fff7d6;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(20, 20, 40, 0.06);
+  --shadow-lg: 0 10px 30px rgba(20, 20, 40, 0.14);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+.muted { color: var(--muted); font-size: 0.85rem; }
+.hint { font-size: 0.78rem; color: var(--muted); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo span { color: var(--primary); }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

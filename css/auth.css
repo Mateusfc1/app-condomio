@@ -1,0 +1,45 @@
+/* =====================================================================
+   auth.css — login e cadastro/ativação
+   ===================================================================== */
+body.auth { min-height: 100vh; min-height: 100dvh; background: #1e1512; }
+
+.auth-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.auth-hero { padding: 36px 24px 22px; text-align: center; color: #fff; }
+.auth-hero .logo { font-size: 2.2rem; }
+.auth-hero p { color: #c4b5ac; font-size: .92rem; margin-top: 6px; }
+
+.auth-card {
+  background: var(--card); border-radius: 28px 28px 0 0; width: 100%; max-width: 520px; margin: 0 auto; flex: 1;
+  padding: 28px 22px calc(32px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(0, 0, 0, .3);
+}
+@media (min-width: 640px) {
+  .auth-card { margin: 0 auto 40px; border-radius: 28px; flex: none; }
+}
+.auth-card h2 { font-size: 1.25rem; font-weight: 800; }
+.auth-sub { color: var(--muted); font-size: .93rem; margin: 4px 0 4px; }
+.auth-card .form { margin-top: 14px; }
+.auth-section {
+  margin: 14px 0 -4px; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+}
+.auth-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap input { padding-right: 46px; }
+.pw-toggle { position: absolute; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); border-radius: 8px; }
+.pw-toggle:hover { color: var(--primary); }
+
+.info-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+  display: grid; gap: 8px; font-size: .9rem;
+}
+.info-box div { display: flex; justify-content: space-between; gap: 12px; }
+.info-box span { color: var(--muted); }
+.info-box strong { text-align: right; word-break: break-word; }
+
+.termo-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.termo-box .check { align-items: flex-start; font-weight: 600; font-size: .88rem; }
+.termo-box .check input { margin-top: 2px; }
+
+.termo-text h3 { font-size: .95rem; margin: 16px 0 4px; }
+.termo-text p, .termo-text li { font-size: .9rem; color: var(--text-soft); margin-bottom: 6px; }
+.termo-text ul { padding-left: 20px; }

@@ -2,61 +2,65 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Login</title>
-  <link rel="stylesheet" href="login.css">
-  <!-- SDK do Supabase JS -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e1512">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrar · CondMarket</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-<body>
+<body class="auth">
+  <div class="auth-shell">
+    <header class="auth-hero">
+      <h1 class="logo" style="color:#fff">Cond<span>Market</span></h1>
+      <p id="heroSub">Acesso para administração e lojistas</p>
+    </header>
 
-  <div class="login-container">
-    <div class="login-header">
-      <h1 class="login-title">Cond<span>Market</span></h1>
-      <p class="login-subtitle">Selecione seu condomínio e digite o PIN de acesso</p>
-    </div>
-
-    <div class="login-card">
-      <form id="loginForm" onsubmit="realizarLogin(event)">
-        
-        <!-- Combobox de Seleção de Condomínio -->
-        <div class="input-group">
-          <label for="selectCondominio">CONDOMÍNIO</label>
-          <div class="select-wrapper">
-            <select id="selectCondominio" required>
-              <option value="" disabled selected>Carregando condomínios...</option>
-            </select>
+    <main class="auth-card">
+      <!-- Login -->
+      <section id="viewLogin">
+        <h2>Entrar</h2>
+        <p class="auth-sub">Use o e-mail e a senha da sua conta.</p>
+        <form id="formLogin" class="form" novalidate>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" autocomplete="username" inputmode="email" placeholder="voce@exemplo.com" required>
           </div>
-        </div>
-
-        <!-- Campo do PIN de Acesso -->
-        <div class="input-group">
-          <label for="pinInput">PIN DE ACESSO</label>
-          <div class="password-wrapper">
-            <input 
-              type="password" 
-              id="pinInput" 
-              placeholder="••••••••" 
-              required
-            >
-            <button type="button" class="toggle-password" onclick="alternarVisibilidadeSenha()">
-              <svg id="eyeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
+          <div class="field">
+            <label for="senha">Senha</label>
+            <div class="pw-wrap">
+              <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="pw-toggle" id="togglePw" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
           </div>
-        </div>
+          <p class="form-msg err" id="msgLogin" role="alert"></p>
+          <button type="submit" class="btn-primary block" id="btnLogin">Entrar</button>
+          <div class="auth-links">
+            <button type="button" class="btn-link" id="goReset">Esqueci minha senha</button>
+          </div>
+        </form>
+      </section>
 
-        <!-- Mensagem de Erro -->
-        <div id="errorMessage" class="error-message"></div>
-
-        <!-- Botão Entrar -->
-        <button type="submit" id="btnLogin" class="btn-submit">ENTRAR</button>
-      </form>
-    </div>
+      <!-- Recuperar senha -->
+      <section id="viewReset" hidden>
+        <h2>Recuperar senha</h2>
+        <p class="auth-sub">Informe seu e-mail e enviaremos um link para criar uma nova senha.</p>
+        <form id="formReset" class="form" novalidate>
+          <div class="field">
+            <label for="emailReset">E-mail</label>
+            <input type="email" id="emailReset" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+          </div>
+          <p class="form-msg" id="msgReset" role="status"></p>
+          <button type="submit" class="btn-primary block" id="btnReset">Enviar link</button>
+          <div class="auth-links">
+            <button type="button" class="btn-link" id="goLogin">← Voltar ao login</button>
+          </div>
+        </form>
+      </section>
+    </main>
   </div>
 
-  <script src="login.js"></script>
+  <script type="module" src="js/pages/login.js"></script>
 </body>
 </html>

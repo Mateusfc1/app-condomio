@@ -4,124 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ff5a36">
+  <meta name="robots" content="noindex, nofollow">
   <title>CondMarket</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Supabase CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/catalog.css">
 </head>
 <body>
-
-  <!-- Cabeçalho -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-row">
-        <h1 class="logo">Cond<span>Market</span></h1>
-        <button id="btnAdmin" class="btn-ghost" type="button">⚙ Gerenciar</button>
-      </div>
-
-      <button id="condoPill" class="condo-pill" type="button" aria-label="Trocar condomínio">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span id="condoName">Carregando…</span>
-        <span class="caret">▾</span>
-      </button>
-
-      <div class="search">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="searchInput" placeholder="Buscar loja, produto ou categoria…" autocomplete="off">
-        <button id="searchClear" class="search-clear" type="button" aria-label="Limpar busca" hidden>×</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Chips de categorias (dinâmicos) -->
-  <nav class="chips" id="chips" aria-label="Categorias"></nav>
-
-  <main class="container">
-    <section id="featuredSection" hidden>
-      <div class="section-head"><h2>⭐ Destaques</h2></div>
-      <div class="featured-row" id="featuredRow"></div>
-    </section>
-
-    <div class="section-head">
-      <h2 id="listTitle">Lojas do condomínio</h2>
-      <span id="listCount" class="muted"></span>
-    </div>
-    <section class="sellers" id="sellersList" aria-live="polite"></section>
-  </main>
-
-  <footer class="footer">
-    <p>CondMarket &copy; 2026 · Conectando vizinhos</p>
-  </footer>
-
-  <!-- ============ Sheet: Loja do vendedor ============ -->
-  <div class="sheet-wrap" id="sheet-store">
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Loja">
-      <div class="sheet-handle"></div>
-      <div class="sheet-bar">
-        <button class="back-btn" type="button" data-close>← Voltar</button>
-      </div>
-      <div class="sheet-body" id="storeBody"></div>
-    </div>
-  </div>
-
-  <!-- ============ Sheet: Detalhes do produto ============ -->
-  <div class="sheet-wrap" id="sheet-product">
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
-      <div class="sheet-handle"></div>
-      <div class="sheet-bar">
-        <button class="back-btn" type="button" data-close>← Voltar</button>
-      </div>
-      <div class="sheet-body" id="productBody"></div>
-      <div class="sheet-footer" id="productFooter"></div>
-    </div>
-  </div>
-
-  <!-- ============ Sheet: Trocar condomínio ============ -->
-  <div class="sheet-wrap" id="sheet-condo">
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Escolher condomínio">
-      <div class="sheet-handle"></div>
-      <div class="sheet-bar">
-        <button class="back-btn" type="button" data-close>← Voltar</button>
-        <span class="sheet-title">Escolher condomínio</span>
-      </div>
-      <div class="sheet-body">
-        <form id="formPin" class="form" autocomplete="off">
-          <label class="field">
-            <span>Tem um código PIN?</span>
-            <div class="inline">
-              <input type="text" id="pinInput" inputmode="numeric" placeholder="Ex.: 123456" maxlength="20">
-              <button class="btn-primary" type="submit">Entrar</button>
-            </div>
-          </label>
-          <p class="form-msg" id="pinMsg" role="status"></p>
-        </form>
-        <h3 class="mini-title">Condomínios cadastrados</h3>
-        <div id="condoList" class="condo-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ Sheet: Gerenciar (CRUD) ============ -->
-  <div class="sheet-wrap" id="sheet-admin">
-    <div class="sheet wide" role="dialog" aria-modal="true" aria-label="Gerenciar">
-      <div class="sheet-handle"></div>
-      <div class="sheet-bar">
-        <button class="back-btn" type="button" data-close>← Voltar</button>
-        <span class="sheet-title">Gerenciar</span>
-      </div>
-
-      <div class="tabs" role="tablist">
-        <button class="tab active" type="button" role="tab" data-tab="condo">Condomínios</button>
-        <button class="tab" type="button" role="tab" data-tab="vendedor">Vendedores</button>
-        <button class="tab" type="button" role="tab" data-tab="produto">Produtos</button>
-      </div>
-
-      <div class="sheet-body" id="admBody"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="script.js"></script>
+  <div id="app"></div>
+  <script type="module" src="js/pages/catalog.js"></script>
 </body>
 </html>

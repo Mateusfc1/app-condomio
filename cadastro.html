@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e1512">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ativar conta · CondMarket</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth">
+  <div class="auth-shell">
+    <header class="auth-hero">
+      <h1 class="logo" style="color:#fff">Cond<span>Market</span></h1>
+      <p>Ativação de conta</p>
+    </header>
+
+    <main class="auth-card">
+      <!-- Carregando -->
+      <section id="vLoading" class="state" aria-live="polite"><p>⏳ Validando seu acesso…</p></section>
+
+      <!-- Erro / link expirado -->
+      <section id="vError" class="state" hidden aria-live="assertive">
+        <span class="emoji">⚠️</span>
+        <h3 id="errTitle">Link inválido ou expirado</h3>
+        <p id="errMsg"></p>
+        <button class="btn-primary" type="button" id="goRequest">Receber novo link de ativação</button>
+        <p style="margin-top:14px"><a class="btn-link" href="login.html">Esqueci minha senha / Entrar</a></p>
+      </section>
+
+      <!-- Sem sessão: pedir link de ativação -->
+      <section id="vRequest" hidden>
+        <h2>Receber link de ativação</h2>
+        <p class="auth-sub">Informe o e-mail que a administração do condomínio cadastrou para você. Enviaremos um link de acesso.</p>
+        <form id="formRequest" class="form" novalidate>
+          <div class="field">
+            <label for="reqEmail">E-mail</label>
+            <input type="email" id="reqEmail" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+          </div>
+          <p class="form-msg" id="msgRequest" role="status"></p>
+          <button type="submit" class="btn-primary block" id="btnRequest">Enviar link</button>
+          <div class="auth-links"><a class="btn-link" href="login.html">Já tenho conta · Entrar</a></div>
+        </form>
+      </section>
+
+      <!-- Concluir cadastro do vendedor -->
+      <section id="vVendedor" hidden>
+        <h2>Concluir cadastro</h2>
+        <p class="auth-sub">Confira seus dados, crie sua senha e conte sobre a sua loja.</p>
+        <form id="formVendedor" class="form" novalidate>
+          <p class="auth-section">Seu convite</p>
+          <div class="info-box">
+            <div><span>E-mail</span><strong id="infoEmail"></strong></div>
+            <div><span>Condomínio</span><strong id="infoCondo"></strong></div>
+            <div><span>Unidade</span><strong id="infoUnidade"></strong></div>
+          </div>
+
+          <p class="auth-section">Senha de acesso</p>
+          <div class="grid-2 stack">
+            <div class="field">
+              <label for="vSenha">Senha *</label>
+              <input type="password" id="vSenha" minlength="8" autocomplete="new-password" required>
+              <small>Mínimo de 8 caracteres.</small>
+            </div>
+            <div class="field">
+              <label for="vSenha2">Confirmar senha *</label>
+              <input type="password" id="vSenha2" minlength="8" autocomplete="new-password" required>
+            </div>
+          </div>
+
+          <p class="auth-section">Sua loja</p>
+          <div class="field">
+            <label for="vNome">Nome da loja *</label>
+            <input type="text" id="vNome" maxlength="80" placeholder="Ex.: Pizzaria da Ana" required>
+          </div>
+          <div class="field">
+            <label for="vDesc">Descrição</label>
+            <textarea id="vDesc" rows="3" maxlength="500" placeholder="O que você vende, horários, entregas…"></textarea>
+          </div>
+          <div class="field">
+            <label for="vWhats">WhatsApp *</label>
+            <input type="tel" id="vWhats" inputmode="numeric" placeholder="5521999998888" required>
+            <small>55 + DDD + número. Será exibido publicamente no catálogo.</small>
+          </div>
+
+          <div class="termo-box">
+            <label class="check">
+              <input type="checkbox" id="vTermo">
+              <span>Li e aceito o <button type="button" class="btn-link" id="openTermo">Termo de Autorização e Condições</button>,
+              autorizando a exibição pública dos dados comerciais e do meu WhatsApp no catálogo do condomínio. *</span>
+            </label>
+          </div>
+
+          <p class="form-msg err" id="msgVendedor" role="alert"></p>
+          <button type="submit" class="btn-primary block" id="btnVendedor">Ativar minha loja</button>
+        </form>
+      </section>
+
+      <!-- Apenas definir senha (conta já existente / recuperação) -->
+      <section id="vSenhaOnly" hidden>
+        <h2>Definir nova senha</h2>
+        <p class="auth-sub" id="senhaSub">Crie uma senha para acessar o painel.</p>
+        <form id="formSenha" class="form" novalidate>
+          <div class="grid-2 stack">
+            <div class="field">
+              <label for="sSenha">Nova senha *</label>
+              <input type="password" id="sSenha" minlength="8" autocomplete="new-password" required>
+              <small>Mínimo de 8 caracteres.</small>
+            </div>
+            <div class="field">
+              <label for="sSenha2">Confirmar senha *</label>
+              <input type="password" id="sSenha2" minlength="8" autocomplete="new-password" required>
+            </div>
+          </div>
+          <p class="form-msg err" id="msgSenha" role="alert"></p>
+          <button type="submit" class="btn-primary block" id="btnSenha">Salvar senha</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/pages/cadastro.js"></script>
+</body>
+</html>
