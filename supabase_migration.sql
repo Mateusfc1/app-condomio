@@ -144,36 +144,36 @@ create index if not exists ix_produtos_vendedor on public.produtos (vendedor_id)
 
 -- ---------------------------------------------------------------------
 -- 2. FUNÇÕES AUXILIARES DE PAPEL
--- (SECURITY DEFINER para consultar `perfis` sem recursão de RLS)
+-- (SECURITY DEFINER para consultar `perfis_acesso` sem recursão de RLS)
 -- ---------------------------------------------------------------------
 
 create or replace function public.papel_atual()
 returns text language sql stable security definer set search_path = public as $$
-  select p.papel from public.perfis p where p.user_id = auth.uid() limit 1
+  select p.papel from public.perfis_acesso p where p.user_id = auth.uid() limit 1
 $$;
 
 create or replace function public.is_super_admin()
 returns boolean language sql stable security definer set search_path = public as $$
-  select coalesce((select p.papel = 'super_admin' from public.perfis p where p.user_id = auth.uid() limit 1), false)
+  select coalesce((select p.papel = 'super_admin' from public.perfis_acesso p where p.user_id = auth.uid() limit 1), false)
 $$;
 
 create or replace function public.condominio_atual()
 returns uuid language sql stable security definer set search_path = public as $$
-  select p.condominio_id from public.perfis p where p.user_id = auth.uid() and p.papel = 'condominio' limit 1
+  select p.condominio_id from public.perfis_acesso p where p.user_id = auth.uid() and p.papel = 'condominio' limit 1
 $$;
 
 create or replace function public.vendedor_atual()
 returns uuid language sql stable security definer set search_path = public as $$
-  select p.vendedor_id from public.perfis p where p.user_id = auth.uid() and p.papel = 'vendedor' limit 1
+  select p.vendedor_id from public.perfis_acesso p where p.user_id = auth.uid() and p.papel = 'vendedor' limit 1
 $$;
 
 -- Condomínio "do usuário": do perfil condominio OU do vendedor logado
 create or replace function public.condominio_do_usuario()
 returns uuid language sql stable security definer set search_path = public as $$
   select coalesce(
-    (select p.condominio_id from public.perfis p where p.user_id = auth.uid() limit 1),
+    (select p.condominio_id from public.perfis_acesso p where p.user_id = auth.uid() limit 1),
     (select v.condominio_id from public.vendedores v
-       where v.id = (select p.vendedor_id from public.perfis p where p.user_id = auth.uid() limit 1))
+       where v.id = (select p.vendedor_id from public.perfis_acesso p where p.user_id = auth.uid() limit 1))
   )
 $$;
 
@@ -320,7 +320,7 @@ returns trigger language plpgsql security definer set search_path = public as $$
 begin
   delete from public.produtos          where vendedor_id = old.id;
   delete from public.vendedores_fotos  where vendedor_id = old.id;
-  delete from public.perfis            where vendedor_id = old.id and papel = 'vendedor';
+  delete from public.perfis_acesso            where vendedor_id = old.id and papel = 'vendedor';
   return old;
 end $$;
 
@@ -438,7 +438,7 @@ begin
   if coalesce(p_aceite, false) is not true then raise exception 'termo_obrigatorio' using errcode = '23514'; end if;
   if btrim(coalesce(p_nome_loja, '')) = '' then raise exception 'nome_loja_obrigatorio' using errcode = '23514'; end if;
   if wa !~ '^55[0-9]{10,11}$' then raise exception 'whatsapp_invalido' using errcode = '23514'; end if;
-  if exists (select 1 from public.perfis p where p.user_id = uid) then
+  if exists (select 1 from public.perfis_acesso p where p.user_id = uid) then
     raise exception 'perfil_ja_existe' using errcode = '23505';
   end if;
 
@@ -458,7 +458,7 @@ begin
          termo_aceito_em = now()
    where id = vid;
 
-  insert into public.perfis (user_id, papel, condominio_id, vendedor_id)
+  insert into public.perfis_acesso (user_id, papel, condominio_id, vendedor_id)
   select uid, 'vendedor', v.condominio_id, v.id from public.vendedores v where v.id = vid;
 end $$;
 
@@ -470,7 +470,7 @@ begin
   if not public.is_super_admin() then raise exception 'acesso_negado' using errcode = '42501'; end if;
   return query
     select p.user_id, u.email::text, p.papel, p.condominio_id, p.vendedor_id, p.criado_em
-      from public.perfis p
+      from public.perfis_acesso p
       left join auth.users u on u.id = p.user_id
      order by p.criado_em;
 end $$;
@@ -492,7 +492,7 @@ begin
   select u.id into uid from auth.users u where lower(u.email) = lower(btrim(p_email)) limit 1;
   if uid is null then raise exception 'usuario_nao_encontrado' using errcode = 'P0002'; end if;
 
-  insert into public.perfis (user_id, papel, condominio_id, vendedor_id)
+  insert into public.perfis_acesso (user_id, papel, condominio_id, vendedor_id)
   values (uid, p_papel, case when p_papel = 'condominio' then p_condominio_id end, null)
   on conflict (user_id) do update
      set papel = excluded.papel,
@@ -525,20 +525,20 @@ begin
   for r in
     select schemaname, tablename, policyname from pg_policies
      where schemaname = 'public'
-       and tablename in ('condominios', 'perfis', 'vendedores', 'vendedores_fotos', 'produtos')
+       and tablename in ('condominios', 'perfis_acesso', 'vendedores', 'vendedores_fotos', 'produtos')
   loop
     execute format('drop policy if exists %I on %I.%I', r.policyname, r.schemaname, r.tablename);
   end loop;
 end $$;
 
 alter table public.condominios      enable row level security;
-alter table public.perfis           enable row level security;
+alter table public.perfis_acesso           enable row level security;
 alter table public.vendedores       enable row level security;
 alter table public.vendedores_fotos enable row level security;
 alter table public.produtos         enable row level security;
 
 -- anon não acessa tabelas diretamente: o catálogo público é servido pela RPC catalogo_publico
-revoke all on public.condominios, public.perfis, public.vendedores, public.vendedores_fotos, public.produtos from anon;
+revoke all on public.condominios, public.perfis_acesso, public.vendedores, public.vendedores_fotos, public.produtos from anon;
 
 -- condominios
 create policy condominios_super_all on public.condominios
@@ -550,10 +550,10 @@ create policy condominios_update_proprio on public.condominios
   using (public.papel_atual() = 'condominio' and id = public.condominio_atual())
   with check (public.papel_atual() = 'condominio' and id = public.condominio_atual());
 
--- perfis (escrita só via RPC / super_admin)
-create policy perfis_super_all on public.perfis
+-- perfis_acesso (escrita só via RPC / super_admin)
+create policy perfis_super_all on public.perfis_acesso
   for all to authenticated using (public.is_super_admin()) with check (public.is_super_admin());
-create policy perfis_select_proprio on public.perfis
+create policy perfis_select_proprio on public.perfis_acesso
   for select to authenticated using (user_id = auth.uid());
 
 -- vendedores
@@ -629,7 +629,7 @@ notify pgrst, 'reload schema';
 -- 1) Authentication > Users > Add user (e-mail + senha, "Auto Confirm User").
 -- 2) Troque o e-mail abaixo e execute:
 --
---   insert into public.perfis (user_id, papel)
+--   insert into public.perfis_acesso (user_id, papel)
 --   select id, 'super_admin' from auth.users where lower(email) = lower('SEU_EMAIL@exemplo.com')
 --   on conflict (user_id) do update set papel = 'super_admin', condominio_id = null, vendedor_id = null;
 --

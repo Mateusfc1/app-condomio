@@ -103,7 +103,7 @@ export async function adminVincularPerfil(email, papel, condominioId = null) {
 }
 
 export async function deletePerfil(userId) {
-  mustAffect(await db.from('perfis').delete().eq('user_id', userId).select('user_id'));
+  mustAffect(await db.from('perfis_acesso').delete().eq('user_id', userId).select('user_id'));
 }
 
 /* ---------------------------- Convites ---------------------------- */

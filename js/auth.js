@@ -16,7 +16,7 @@ export async function getSession() {
 /** Perfil do usuário logado ({ papel, condominio_id, vendedor_id }) ou null. */
 export async function getPerfil(userId) {
   const { data, error } = await db
-    .from('perfis')
+    .from('perfis_acesso')
     .select('user_id, papel, condominio_id, vendedor_id')
     .eq('user_id', userId)
     .maybeSingle();
